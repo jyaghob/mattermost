@@ -3,14 +3,15 @@
 
 export {test, expect, PlaywrightExtended} from './test_fixture';
 export type {ExtendedFixtures} from './test_fixture';
-export {testConfig, TESTCONTAINERS_SERVICE_NAMES} from './test_config';
-export type {TestContainersServiceName} from './test_config';
+export {testConfig, TESTCONTAINERS_SERVICE_NAMES, SERVER_DEPLOYMENTS} from './test_config';
+export type {TestContainersServiceName, ServerDeployment} from './test_config';
 export {
     assertUpgradeFromFreshStart,
     assertUpgradeToRequiresPriorFromRun,
     exportUpgradePathProjectSelection,
     getUpgradeFromServerImage,
     getUpgradeToServerImage,
+    installedRestrictUnauthenticatedWebappPlugins,
     isUpgradeFromProjectSelected,
     isUpgradePathProjectSelected,
     isUpgradeToPhaseProjectSelected,
@@ -26,7 +27,7 @@ export {setupFileServer} from './file_server';
 export {decomposeKorean, koreanTestPhrase, typeHangulCharacterWithIme, typeHangulWithIme} from './ime';
 export {type SizeObservation, type SizeWatcher, watchElementSize} from './layout_shift';
 export {duration, getRandomId, wait, newTestPassword} from './util';
-export {LicenseSkus, appsPluginId, callsPluginId, playbooksPluginId} from './constant';
+export {LicenseSkus, appsPluginId, callsPluginId, demoPluginId, demoPluginUrl, playbooksPluginId} from './constant';
 
 export {
     getAdminClient,
@@ -39,6 +40,9 @@ export {
     createLdapUser,
     updateLdapUser,
     deleteLdapUser,
+    createLdapGroup,
+    deleteLdapGroup,
+    linkLdapGroupToChannel,
     ldapServerConfig,
     ensureOpenldap,
     createKeycloakUser,
@@ -57,15 +61,32 @@ export {
     listMattermostDataFiles,
     ensurePostgresSearch,
     ensureFeatureFlag,
+    requireSubpathServer,
     runMmctl,
     ensureMmctl,
     upgradeServerImage,
     saveUpgradePhaseLogs,
+    ensureDemoPlugin,
     installAndEnablePlugin,
     getPluginStatus,
     isPluginActive,
+    buildWebappPluginBundle,
+    ensureTestWebappPlugins,
+    postAuthTestPluginId,
+    preAuthTestPluginId,
+    removeTestWebappPlugins,
+    testWebappPluginMarkerTestId,
+    testWebappPluginRoute,
 } from './server';
-export type {InbucketEmail, LdapUser, KeycloakUser, MmctlResult, UpgradeLogPhase} from './server';
+export type {
+    EnsureDemoPluginOptions,
+    WebappPluginBundleOptions,
+    InbucketEmail,
+    LdapUser,
+    KeycloakUser,
+    MmctlResult,
+    UpgradeLogPhase,
+} from './server';
 
 export {startStack, stopStack, withStackLock} from './containers';
 
@@ -125,7 +146,12 @@ export {
 } from './ui/components';
 export type {PriorityOption} from './ui/components';
 
-export {setWysiwygUserPreference, WYSIWYG_PREF_CATEGORY, WYSIWYG_PREF_NAME} from './wysiwyg_helpers';
+export {
+    setWysiwygUserPreference,
+    WYSIWYG_EDITOR_TOUR_TIP_CATEGORY,
+    WYSIWYG_PREF_CATEGORY,
+    WYSIWYG_PREF_NAME,
+} from './wysiwyg_helpers';
 
 export {TextInputSetting} from './ui/components/system_console/base_components';
 
@@ -144,6 +170,7 @@ export {
 export type {EnableAutotranslationOptions} from './autotranslation_helpers';
 export {
     hasAutotranslationLicense,
+    hasEnterpriseLicense,
     hasSharedChannelsLicense,
     hasCustomPermissionsSchemesLicense,
     licenseTier,
